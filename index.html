@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoshiba Kanıt Arşivi</title>
+    <style>
+        body { background: #000; color: #ccc; font-family: 'Courier New', monospace; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        #phone { width: 340px; height: 620px; background: #111; border: 8px solid #222; border-radius: 35px; position: relative; overflow: hidden; box-shadow: 0 0 40px rgba(255,0,0,0.4); }
+        
+        /* Kilit Ekranı */
+        #lock { padding: 40px 20px; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; background: linear-gradient(180deg, #1a1a1a 0%, #000 100%); }
+        .pin-display { font-size: 32px; letter-spacing: 10px; margin: 25px 0; color: #ff0000; height: 40px; text-shadow: 0 0 10px #f00; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 10px; }
+        .key { background: #222; border: 1px solid #444; color: #fff; padding: 18px; border-radius: 50%; font-size: 22px; cursor: pointer; transition: 0.2s; }
+        .key:active { background: #ff0000; color: #000; }
+
+        /* Galeri */
+        #gallery { display: none; padding: 15px; height: 100%; overflow-y: auto; background: #0a0a0a; box-sizing: border-box; }
+        .header { color: #ff0000; border-bottom: 2px solid #ff0000; padding: 10px 0; margin-bottom: 20px; text-align: center; font-weight: bold; letter-spacing: 2px; }
+        .photo-card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; margin-bottom: 15px; overflow: hidden; cursor: pointer; }
+        .photo-card img { width: 100%; height: auto; display: block; border-bottom: 2px solid #ff0000; filter: sepia(0.3) contrast(1.2); }
+        .photo-info { padding: 10px; font-size: 11px; line-height: 1.4; color: #aaa; }
+        .photo-title { color: #fff; font-weight: bold; margin-bottom: 5px; font-size: 13px; text-transform: uppercase; }
+
+        /* Hata Mesajı */
+        #error { color: #fff; background: #ff0000; font-size: 12px; padding: 5px; margin-bottom: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div id="phone">
+    <div id="lock">
+        <div style="font-size: 12px; color: #ff0000; margin-bottom: 5px;">RESTRICTED ACCESS</div>
+        <div style="font-size: 20px; font-weight: bold; color: #fff;">KIRA YOSHIBA</div>
+        <div id="error">HATALI ŞİFRE</div>
+        <div class="pin-display" id="dots"></div>
+        <div class="keypad">
+            <button class="key" onclick="press(1)">1</button>
+            <button class="key" onclick="press(2)">2</button>
+            <button class="key" onclick="press(3)">3</button>
+            <button class="key" onclick="press(4)">4</button>
+            <button class="key" onclick="press(5)">5</button>
+            <button class="key" onclick="press(6)">6</button>
+            <button class="key" onclick="press(7)">7</button>
+            <button class="key" onclick="press(8)">8</button>
+            <button class="key" onclick="press(9)">9</button>
+            <button class="key" onclick="clearP()" style="font-size:14px; color:#888;">C</button>
+            <button class="key" onclick="press(0)">0</button>
+            <button class="key" style="font-size:14px; color:#888;">#</button>
+        </div>
+    </div>
+
+    <div id="gallery">
+        <div class="header">KANIT FOTOĞRAFLARI</div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=400" alt="Kütüphane">
+            <div class="photo-info">
+                <div class="photo-title">#01 - Kütüphane Genel</div>
+                Kurban Kira Yoshiba kütüphane zemininde bulundu. Kapı içeriden kilitli.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&q=80&w=400" alt="Maske">
+            <div class="photo-info">
+                <div class="photo-title">#02 - Beyaz Maske</div>
+                Olay yerinde bulunan tiyatro maskesi. İç kısmında makyaj kalıntıları mevcut.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1520527053375-af02fa8c1bd5?auto=format&fit=crop&q=80&w=400" alt="Piyano">
+            <div class="photo-info">
+                <div class="photo-title">#03 - Piyano Tuşu</div>
+                Kurbanın avucunda sıkıca tuttuğu fildişi piyano tuşu.
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 10px; color: #444; padding: 20px;">--- ANALİZ TAMAMLANDI ---</div>
+    </div>
+</div>
+
+<script>
+    let code = "";
+    const SECRET = "1988";
+
+    function press(n) {
+        if(code.length < 4) {
+            code += n;
+            document.getElementById('dots').innerText = "*".repeat(code.length);
+            if(code.length === 4) {
+                if(code === SECRET) {
+                    document.getElementById('lock').style.display = 'none';
+                    document.getElementById('gallery').style.display = 'block';
+                } else {
+                    document.getElementById('error').style.display = 'block';
+                    setTimeout(clearP, 1000);
+                }
+            }
+        }
+    }
+
+    function clearP() {
+        code = "";
+        document.getElementById('dots').innerText = "";
+        document.getElementById('error').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
